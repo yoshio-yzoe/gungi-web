@@ -30,8 +30,11 @@ select option{background:#2a1210}
 :focus-visible{outline:3px solid var(--hi);outline-offset:2px}
 main{display:grid;grid-template-columns:minmax(0,auto) minmax(260px,360px);gap:24px;justify-content:center;padding:20px max(4vw,16px) 40px;max-width:1240px;margin:0 auto}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
-.play{display:flex;flex-direction:column;gap:10px;align-items:stretch;width:min(100%,calc(100vh - 290px),640px);min-width:min(100%,320px);justify-self:center}
-.hand{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:52px;padding:6px 10px;border-radius:12px;background:#00000030}
+.play{display:flex;flex-direction:column;gap:10px;align-items:stretch;width:min(100%,calc(100vh - 340px),640px);min-width:min(100%,320px);justify-self:center}
+/* One row that scrolls sideways, so a full hand during setup does not push the board and buttons down. */
+.hand{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px;align-items:center;min-height:52px;padding:6px 10px;border-radius:12px;background:#00000030}
+.hand::-webkit-scrollbar{display:none}
+.hand>*{flex:none}
 .hand .who{font-weight:700;margin-right:4px;font-size:14px;color:var(--mute);min-width:3.5em}
 .hand.turn{box-shadow:inset 0 0 0 2px var(--acc)}
 .hp{display:flex;align-items:center;gap:2px;border:0;background:none;padding:0;cursor:pointer;border-radius:999px}
@@ -69,6 +72,8 @@ main{display:grid;grid-template-columns:minmax(0,auto) minmax(260px,360px);gap:2
 .ai{font-size:14px;color:var(--mute)}
 .ai b{color:var(--ink);font-size:18px}
 .acts{display:flex;flex-wrap:wrap;gap:8px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
+#cfgbtn{display:none}
 .result{background:var(--acc);color:#1d0c07;border-radius:12px;padding:12px 14px;font-weight:700;font-size:18px}
 .menu{position:fixed;inset:0;background:#0008;display:grid;place-items:center;z-index:9}
 .menu[hidden]{display:none}
@@ -87,23 +92,29 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 32px;font-size:13p
 .promo .pt span i{font-style:normal;display:inline-block}
 .promo .get{flex:none;min-width:64px;padding:6px 16px;border-radius:999px;background:#0a84ff;color:#fff;font-weight:800;font-size:14px;text-align:center;letter-spacing:.04em}
 @media(max-width:640px){
-  header{padding:10px 12px;gap:8px}
-  h1{font-size:28px}
-  h1 small{font-size:12px;margin-left:8px}
+  header{padding:8px 10px;gap:8px}
+  h1{font-size:26px}
+  h1 small{display:none}
+  #cfgbtn{display:block;min-height:36px;font-size:14px}
+  header:not(.open) .ctl{display:none}
   .ctl{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}
   .ctl label{justify-content:space-between;font-size:13px;gap:4px}
   .ctl label select{flex:1}
   select,.btn{min-height:40px;padding:0 8px;font-size:15px}
   .ctl .btn.main{grid-column:1/-1}
-  main{padding:10px 6px 24px;gap:14px}
-  .play{width:100%;min-width:0;gap:6px}
+  main{padding:6px 6px 24px;gap:14px}
+  /* Board, both hands and the buttons fit in one screen: the board shrinks on short screens. */
+  .play{width:min(100%,calc(100vh - 252px));width:min(100%,calc(100dvh - 252px));min-width:min(100%,280px);gap:6px}
+  .bar{gap:6px}
+  .acts{gap:6px;margin-left:auto}
+  .acts{flex-wrap:nowrap}
+  .acts .btn{min-height:36px;padding:0 8px;font-size:13px;white-space:nowrap}
   .board{border-width:5px}
-  .hand{min-height:44px;padding:4px 6px;gap:4px}
+  .hand{min-height:40px;padding:3px 6px;gap:4px}
   .hp .tok{width:30px;height:30px;font-size:17px}
   .hand .who{font-size:12px;min-width:2.8em}
-  .status{font-size:16px}
+  .status{font-size:14px;padding:0 2px;line-height:1.35}
   .card{padding:12px}
-  .acts .btn{flex:1}
   footer{padding:0 12px 24px}
 }
 @media(prefers-reduced-motion:no-preference){.tok{transition:transform .12s}}
@@ -112,7 +123,8 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 32px;font-size:13p
 <body>
 <header>
   <h1>軍儀<small>2022年公式ルール準拠</small></h1>
-  <div class="ctl">
+  <button class="btn" id="cfgbtn" aria-expanded="false" aria-controls="ctl">設定・新しい対局</button>
+  <div class="ctl" id="ctl">
     <label>編 <select id="mode"><option value="0">入門編</option><option value="1">初級編</option><option value="2">中級編</option><option value="3">上級編</option></select></label>
     <label>白(先手) <select id="pw"><option value="h">人</option><option value="a">AI</option></select></label>
     <label>黒 <select id="pb"><option value="h">人</option><option value="a" selected>AI</option></select></label>
@@ -125,16 +137,18 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 32px;font-size:13p
     <div class="hand" id="hand1"></div>
     <div class="board" id="board" aria-label="軍儀の盤"></div>
     <div class="hand" id="hand0"></div>
-    <div class="status" id="status">読み込み中…</div>
+    <div id="res"></div>
+    <div class="bar">
+      <div class="status" id="status">読み込み中…</div>
+      <div class="acts">
+        <button class="btn" id="done" hidden>配置を済みにする</button>
+        <button class="btn" id="undo">待った</button>
+        <button class="btn" id="resign">投了</button>
+        <button class="btn" id="flipb">盤を回す</button>
+      </div>
+    </div>
   </section>
   <aside class="side">
-    <div id="res"></div>
-    <div class="card acts">
-      <button class="btn" id="done" hidden>配置を済みにする</button>
-      <button class="btn" id="undo">待った</button>
-      <button class="btn" id="resign">投了</button>
-      <button class="btn" id="flipb">盤を回す</button>
-    </div>
     <div class="card"><h2 id="stk-h">山の中身</h2><div class="stack" id="stack">駒をクリックすると、重なった駒を上から順に表示します。</div></div>
     <div class="card"><h2>AI の読み</h2><div class="ai" id="ai">まだ指していません。</div></div>
     <div class="card"><h2>棋譜</h2><ol class="log" id="log"></ol></div>
@@ -370,7 +384,9 @@ $("undo").onclick = () => {
 $("resign").onclick = () => { if (!busy) send({ type: "resign" }); };
 $("flipb").onclick = () => { flip = !flip; render(); };
 for (const id of ["pw", "pb", "ms"]) $(id).onchange = e => { cfg[id] = id === "ms" ? +e.target.value : e.target.value; saveCfg(); render(); maybeAI(); };
-$("new").onclick = () => newGame(+$("mode").value, []);
+$("new").onclick = () => { setCfgOpen(false); newGame(+$("mode").value, []); };
+function setCfgOpen(open) { document.querySelector("header").classList.toggle("open", open); $("cfgbtn").setAttribute("aria-expanded", String(open)); }
+$("cfgbtn").onclick = () => setCfgOpen($("cfgbtn").getAttribute("aria-expanded") !== "true");
 
 function newGame(mode, replay) {
   cfg.mode = mode; saveCfg();
