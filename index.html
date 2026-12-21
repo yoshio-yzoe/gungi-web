@@ -73,7 +73,40 @@ main{display:grid;grid-template-columns:minmax(0,auto) minmax(260px,360px);gap:2
 .ai b{color:var(--ink);font-size:18px}
 .acts{display:flex;flex-wrap:wrap;gap:8px}
 .bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
-#cfgbtn{display:none}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:12px;background:#00000040}
+.tabs button{min-height:36px;padding:0 16px;border:0;border-radius:9px;background:none;color:var(--mute);font-weight:700;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:#1d0c07}
+.hd{display:flex;align-items:center;gap:12px 16px;margin-left:auto}
+header:not(.open) .ctl{display:none}
+.ctl{width:100%;justify-content:flex-end}
+.promo.promo-side{display:none}
+@media(min-width:901px){.play .promo{display:none}.promo.promo-side{display:flex}}
+/* The rules: a second board that replaces the game while open. */
+.rules{max-width:880px;margin:20px auto 40px;padding:0 max(4vw,16px)}
+.rules[hidden],main[hidden]{display:none}
+.slab{background:linear-gradient(160deg,var(--wood),var(--wood2));color:#2a1408;border:10px solid #5c3618;border-radius:8px;box-shadow:0 18px 40px #0008;padding:22px clamp(14px,4vw,36px) 28px}
+.slab h2{font:800 30px/1.2 "Shippori Mincho B1",serif;margin:0 0 6px;letter-spacing:.06em}
+.slab h3{font:800 21px/1.3 "Shippori Mincho B1",serif;margin:26px 0 8px;padding-bottom:4px;border-bottom:2px solid #5c361855}
+.slab p,.slab li{font-size:15px;line-height:1.75;margin:.35em 0}
+.slab ul,.slab ol{padding-left:1.3em;margin:.3em 0}
+.slab b{color:#1d0a02}
+.slab .lead{color:#4a2a12}
+.slab table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+.slab th,.slab td{border:1px solid #5c361866;padding:6px 8px;text-align:left;vertical-align:top}
+.slab th{background:#5c36181f}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin:6px 0 12px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:4px;vertical-align:-2px}
+.t1{background:#59c3e3}.t2{background:#2f62c8}.t3{background:#2f9a55}
+.pieces{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.pc{background:#fff6e344;border:1px solid #5c361844;border-radius:10px;padding:10px}
+.pc header{all:unset;display:flex;align-items:baseline;gap:6px;margin-bottom:6px}
+.pc header b{font:800 22px/1 "Shippori Mincho B1",serif}
+.pc header small{font-size:12px;color:#5a3a20}
+.pc header em{margin-left:auto;font-style:normal;font-size:12px;color:#5a3a20}
+.dg{display:grid;grid-template-columns:repeat(9,1fr);aspect-ratio:1;border:1px solid #5c3618;background:#f3dcae}
+.dg span{border:1px solid #5c361830;display:grid;place-items:center;font:800 11px/1 "Shippori Mincho B1",serif;color:#fff}
+.dg span.x{background:#fbf6ec;color:#1b1714;border-radius:50%;margin:1px;border:1px solid #8a7a62}
+.pc p{font-size:12.5px;line-height:1.5;margin:6px 0 0;color:#3a220e}
 .result{background:var(--acc);color:#1d0c07;border-radius:12px;padding:12px 14px;font-weight:700;font-size:18px}
 .menu{position:fixed;inset:0;background:#0008;display:grid;place-items:center;z-index:9}
 .menu[hidden]{display:none}
@@ -83,7 +116,7 @@ details{font-size:15px}details p{margin:.4em 0}
 summary{cursor:pointer;font-weight:700;min-height:32px}
 .think{color:var(--hi)}
 footer{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 32px;font-size:13px;color:var(--mute);display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
-.promo{display:flex;align-items:center;gap:12px;text-align:left;width:min(100%,440px);padding:10px 12px;border-radius:14px;background:#ffffff0f;border:1px solid #ffffff1f;color:var(--ink);text-decoration:none}
+.promo{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:10px 12px;border-radius:14px;background:#ffffff0f;border:1px solid #ffffff1f;color:var(--ink);text-decoration:none}
 .promo:hover{background:#ffffff17}
 .promo img{width:52px;height:52px;border-radius:12px;background:#fff;flex:none}
 .promo .pt{flex:1;display:flex;flex-direction:column;gap:2px;line-height:1.3}
@@ -95,8 +128,18 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 32px;font-size:13p
   header{padding:8px 10px;gap:8px}
   h1{font-size:26px}
   h1 small{display:none}
-  #cfgbtn{display:block;min-height:36px;font-size:14px}
-  header:not(.open) .ctl{display:none}
+  .hd{gap:6px}
+  .tabs button{min-height:32px;padding:0 10px;font-size:14px}
+  #cfgbtn{min-height:40px;padding:0 10px;font-size:14px}
+  .rules{margin:10px auto 24px;padding:0 6px}
+  .slab{border-width:6px;padding:16px 12px 20px}
+  .slab h2{font-size:24px}
+  .pieces{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .promo{padding:6px 8px;gap:10px}
+  .promo img{width:40px;height:40px;border-radius:10px}
+  .promo .pt b{font-size:14px}
+  .promo .pt span{font-size:12px}
+  .promo .get{min-width:56px;padding:5px 12px;font-size:13px}
   .ctl{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}
   .ctl label{justify-content:space-between;font-size:13px;gap:4px}
   .ctl label select{flex:1}
@@ -104,7 +147,7 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 32px;font-size:13p
   .ctl .btn.main{grid-column:1/-1}
   main{padding:6px 6px 24px;gap:14px}
   /* Board, both hands and the buttons fit in one screen: the board shrinks on short screens. */
-  .play{width:min(100%,calc(100vh - 252px));width:min(100%,calc(100dvh - 252px));min-width:min(100%,280px);gap:6px}
+  .play{width:min(100%,calc(100vh - 284px));width:min(100%,calc(100dvh - 284px));min-width:min(100%,240px);gap:6px}
   .bar{gap:6px}
   .acts{gap:6px;margin-left:auto}
   .acts{flex-wrap:nowrap}
@@ -123,16 +166,22 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 32px;font-size:13p
 <body>
 <header>
   <h1>軍儀<small>2022年公式ルール準拠</small></h1>
-  <button class="btn" id="cfgbtn" aria-expanded="false" aria-controls="ctl">設定・新しい対局</button>
+  <div class="hd">
+    <nav class="tabs" role="tablist" aria-label="表示の切り替え">
+      <button role="tab" id="tab-play" aria-selected="true" aria-controls="game">対局</button>
+      <button role="tab" id="tab-rules" aria-selected="false" aria-controls="rules">ルール</button>
+    </nav>
+    <button class="btn main" id="cfgbtn" aria-expanded="false" aria-controls="ctl">新しい対局</button>
+  </div>
   <div class="ctl" id="ctl">
     <label>編 <select id="mode"><option value="0">入門編</option><option value="1">初級編</option><option value="2">中級編</option><option value="3">上級編</option></select></label>
     <label>白(先手) <select id="pw"><option value="h">人</option><option value="a">AI</option></select></label>
     <label>黒 <select id="pb"><option value="h">人</option><option value="a" selected>AI</option></select></label>
     <label>AIの持ち時間 <select id="ms"><option value="500">0.5秒</option><option value="1500" selected>1.5秒</option><option value="4000">4秒</option><option value="10000">10秒</option></select></label>
-    <button class="btn main" id="new">新しい対局</button>
+    <button class="btn main" id="new">この設定で始める</button>
   </div>
 </header>
-<main>
+<main id="game">
   <section class="play">
     <div class="hand" id="hand1"></div>
     <div class="board" id="board" aria-label="軍儀の盤"></div>
@@ -144,33 +193,94 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 32px;font-size:13p
         <button class="btn" id="done" hidden>配置を済みにする</button>
         <button class="btn" id="undo">待った</button>
         <button class="btn" id="resign">投了</button>
-        <button class="btn" id="flipb">盤を回す</button>
       </div>
     </div>
+    <a class="promo" id="promo" href="https://playkaleido.com/?utm_source=gungi&amp;utm_medium=referral&amp;utm_campaign=gungi_web" target="_blank" rel="noopener" aria-label="kaleido を入手">
+      <img src="data:image/webp;base64,UklGRp4FAABXRUJQVlA4IJIFAACQHgCdASqAAIAAPlEmkUWjoiGTC1TsOAUEsgBrjsP/HdVk7j+QHs+VB+g/dP8lul3mDzA/Dfzn/Ofb32i/MA/RT/Xf27rAeYD9bf2v9jPqAP57/lf//2AHoAeWL+1XwX/th+8HwC/p7/1usA4CDRZA7nY7K5CqMmj9dYBDVPGs+DWr1+niKp8wEIfcV6kPxVmQRYOX+QDjSMyrZV2kz/qOdrlDagh70jpr7jIcpknM8Gx7VZbb94B4zTE+AqbM+h/BNqgOHOgg7AmEehUCSMVHgA0EJujcWGFYQCeKD9Yl2LNxQ19bK9jrBLOOS8lxH6Nx+rp7x5wo/OG3VV0gAP7+iRgAJMmb0gVlhgo/GNPnO6QRc9bexaF4SM/SOFNxSDLD++3WmZdV9Yj5nhVHM+xG8eUq3Hxs/DGIFOzgx8lg7zggo8/GQtMY3L4re8NDo56aQL1IXhcQUGDKv31u9g21ToW8zL/zF30+dw8GKNBR5nshsImAgpcJwHhPbZSpfAfGDH6WQddIF/jBj9LIOukC51PycMyCe0q0UU2/T3wqrz+CaOD5A1+cCJZjY/Xo+zV2OAFNoRnuJz+S/xkIoTt+W+WdRqPK9UzTXB3PQd0qR0SIc+RtA1/p/0Sz07sf11mSfLN8EL9+TguQSQeadvdokNnkap6JIRDYN4OWkQ9Cpj2L1sLee7TkF3UoSclQb2AUVbSsTamqs+F/p2PlHaMdR20EwsSdjpgywNf2jOeOohMyagt6AQxuKciGQGVO1PjIpnhjIjlo+/F7T87MMiS/3HMO/31Tkt5POJhoalM3KB5oxk3x5sXmzLR6YnWg5i8fDRX35IibFitfUI8Bn/Vt4aEMCPIIuQVV1F+P9J7wXdMnvAoFQSyHcGjMMZ6FdOb5HqAW+RxbzO2NwEvoD/6cOQmTtyCWR+AaFJ7vKk5/Payn1EKEFn7fwMRTQJdgAkIlUIAWJAGzV+CrAdJp45/U9ubz9LVfcR+VmH/0WzSN586S+qVhdtZjI/N62uoAjC1r/4aD6J0nNPMWdSdVyxGj3/j+5Vo2tI5hAWrbMXOB+v8/UuK1AigQ1p6BbXc5B2JSidBe8tY1XSKYuAuL76OFPG6nuvI7pGmQeEjKrIxxprQYrSfPDiQMfjEs8XptGShjwoJW5y/UGCh5lifrVm9F2b4SBl7+E5KUiXv9kUjg60pzhxE/fpAgDlfxmS4vtb9sGqy//F2Iw6Qq4c8B+A6+9G5ZS3wWxTvNmvvhMupKCF4/+7QmzHxhhunodlJVqoaZnzKjYG6ZMXC98Vk59lo0DDtR0NDO+mXLRzQUsjHM38gjAMJw2W6J9eTOpui6tonFOYsvvPjV7UP4GUpgttE+POfU2ILn+UDrHM3DbfzgwZYHV4ag8tgG74pITKb/Ey4iEZXQlnxLN02Yx84GTjt9H5a5K8YiaJiaZWWsxhWH2h2HHgtcFR6spfO36yqXmQW1rA1rUseIjBgGmxaLpZbhv3au7zOX/yoVQBOK48bD0mVjbjx7ZGJVqngjyPKfMxhySfF9UNetYOvOi8vIp3yr7UuWFU62cBgJlsw1+EF4f1Yvrh39NwzwBWMUIW880hBFa06mUC4iS+rlUT9FgmLZRz8lytEc+BqecoiOD5ioDP8rSRcN3KIfh46E2PAcLc95urG+EYvcU1ysJaVaDqNxy0QllWIEEidBVc2xnAI3UyBmHLjMRvdHldwMHjcoK/P9XpCVuTbPilKllt5/Vp+U3FpmGfqEp2U9HtvnKVyS9l3l4U2JpwQdzE0T4mQ1TqDSJEthG72mIp/mqLdd/hk9oKiyzHNoPddlNi3KRX5hgBpbeyC6Yr982GzWh5EbI97D+EciD2yLJ0+Bix/+S5BhDQjjfbIiYp3U9wR6GwAAAAAA" alt="" width="52" height="52">
+      <span class="pt"><b>kaleido</b><span id="promo-copy" lang="en">Swipe to play. Make your own.</span></span>
+      <span class="get">GET</span>
+    </a>
   </section>
-  <aside class="side">
+  <aside class="side" id="side">
     <div class="card"><h2 id="stk-h">山の中身</h2><div class="stack" id="stack">駒をクリックすると、重なった駒を上から順に表示します。</div></div>
     <div class="card"><h2>AI の読み</h2><div class="ai" id="ai">まだ指していません。</div></div>
     <div class="card"><h2>棋譜</h2><ol class="log" id="log"></ol></div>
-    <div class="card">
-      <details>
-        <summary>遊び方</summary>
-        <p>相手の「帥」を先に取るか、詰ませた方の勝ち。自分の駒をクリックすると行ける所に印が出ます。点は空いたマス、輪は駒のあるマス (取る・ツケる)。</p>
-        <p><b>ツケ</b>: 自分の段以下の山に乗れる (自駒にも相手駒にも)。段が上がるほど動ける範囲が1マスずつ伸びる。帥の上には乗れない。</p>
-        <p><b>取る</b>: 山の相手駒をすべて除外し、自分の駒だけ残る。取った駒は使えない。</p>
-        <p><b>新</b>: 手駒を自分の一番前の駒の段までに打つ。自駒の上にも打てる。</p>
-        <p><b>砲・筒・弓</b>: 前方へは自分の段以下の駒を飛び越えられる。<b>謀</b>: 相手駒にツケたとき、同じ駒が手駒にあれば寝返らせられる。</p>
-        <p>中級・上級は自陣3行に帥から交互に配置し、両者が「済み」で対局開始。同一局面4回は引き分け。</p>
-      </details>
-    </div>
   </aside>
 </main>
+<section class="rules" id="rules" role="tabpanel" aria-labelledby="tab-rules" hidden>
+  <div class="slab">
+    <h2>軍儀のルール</h2>
+    <p class="lead">2022年に発売された実物の軍儀の公式ルールに沿っています。はじめての人は「入門編」から遊ぶのがおすすめです。</p>
+
+    <h3>勝ち負け</h3>
+    <ul>
+      <li>相手の<b>帥（スイ）</b>を取るか、相手が指せる手が無くなった（<b>詰み</b>）ら勝ちです。</li>
+      <li>自分の帥が取られる状態になる手は指せません。帥が狙われている状態を<b>王手</b>と表示します。</li>
+      <li>同じ局面が4回現れたら<b>引き分け</b>（千日手）です。</li>
+      <li>白（下側）が先手です。「投了」で負けを認められます。</li>
+    </ul>
+
+    <h3>この画面の操作</h3>
+    <ul>
+      <li>自分の駒を押すと、動ける所に印が出ます。<b>点</b>は空いたマス、<b>輪</b>は駒のあるマス（取る・ツケる）です。</li>
+      <li>取ることもツケることもできるマスでは、どちらにするかを聞かれます。</li>
+      <li>手駒を押してから盤のマスを押すと、その駒を打てます（新）。</li>
+      <li>積まれた駒を押すと、右（スマホでは下）の「山の中身」に上から順に表示されます。</li>
+      <li>「待った」で一手戻せます（AI 相手なら自分の手まで戻ります）。</li>
+    </ul>
+
+    <h3>盤と駒</h3>
+    <p>盤は9×9マス。駒は1人25枚・14種類です。駒は最大3段まで積めます（入門〜中級は2段まで）。上に乗った駒だけが動けます。</p>
+
+    <h3>駒の動き</h3>
+    <p>図は白（下側）から見た向きで、上が前です。<b>X</b> の位置にいる駒が、色のついたマスへ動けます。駒が上の段にいるほど、動ける範囲が広がります。</p>
+    <div class="legend"><span><i class="t1"></i>1段目から</span><span><i class="t2"></i>2段目から加わる</span><span><i class="t3"></i>3段目から加わる</span></div>
+    <div class="pieces" id="pieces"></div>
+    <ul>
+      <li>途中に駒がある方向へは、その駒を越えて進めません（下の飛び越えは例外）。</li>
+      <li><b>砲・筒・弓</b>は、前方向だけ途中の駒を飛び越えられます。飛び越えられるのは、自分の段以下の高さの山だけです。</li>
+    </ul>
+
+    <h3>取る</h3>
+    <p>動いた先の山の高さが自分の段以下なら、その山の<b>相手の駒をすべて取れます</b>。山の中の自分の駒は残り、その上に動いた駒が乗ります。取った駒は盤から除かれ、使えません。</p>
+
+    <h3>ツケ（積む）</h3>
+    <ul>
+      <li>動いた先の山の高さが自分の段以下なら、取らずに<b>上に乗る</b>こともできます。自分の駒にも相手の駒にも乗れます。</li>
+      <li>乗った後の高さが最大段数を超える所には乗れません。</li>
+      <li>帥の上には誰も乗れません。帥がほかの駒に乗れるのは中級・上級だけです。</li>
+      <li>積まれた下の駒は動けませんが、上の駒がどけば、また動けます。</li>
+    </ul>
+
+    <h3>新（手駒を打つ）</h3>
+    <ul>
+      <li>手番を使って、手駒を1枚盤に置けます。</li>
+      <li>置けるのは、自分の駒のうち一番前にいる駒の行まで（自陣側）です。</li>
+      <li>空いたマスか、一番上が自分の駒の山（最大段数未満）に置けます。相手の駒の上と帥の上には置けません。</li>
+    </ul>
+
+    <h3>寝返り（謀）</h3>
+    <p><b>謀</b>が相手の駒の上に乗ったとき（動いても、新で打っても）、その下にいる相手の駒と同じ種類の駒が手駒にあれば、入れ替えて自分の駒にできます（寝返り）。入れ替えた相手の駒は盤から除かれます。寝返らせるかどうかは選べます。</p>
+
+    <h3>編（難しさ）の違い</h3>
+    <table>
+      <tr><th>編</th><th>はじめの配置</th><th>使う駒</th><th>最大段数</th></tr>
+      <tr><td>入門</td><td>決まった配置</td><td>砲・弓・筒・謀を使わない</td><td>2段</td></tr>
+      <tr><td>初級</td><td>決まった配置</td><td>特殊な駒は弓だけ</td><td>2段</td></tr>
+      <tr><td>中級</td><td>自由に配置</td><td>すべて</td><td>2段</td></tr>
+      <tr><td>上級</td><td>自由に配置</td><td>すべて</td><td>3段</td></tr>
+    </table>
+    <p>入門・初級は、盤に並べきれなかった駒が手駒になって始まります。</p>
+
+    <h3>自由な配置（中級・上級）</h3>
+    <ul>
+      <li>白から交互に、手駒を自陣の3行に1枚ずつ置きます。最初は必ず帥を置きます。</li>
+      <li>配置の途中でも駒を積めます。置き終えたら「配置を済みにする」を押します。</li>
+      <li>先に済みにした側は、それ以降置けません。両方が済みにしたら白の手番で対局が始まります。置かなかった駒は手駒のまま使えます。</li>
+    </ul>
+  </div>
+</section>
 <footer>
-  <a class="promo" id="promo" href="https://playkaleido.com/?utm_source=gungi&amp;utm_medium=referral&amp;utm_campaign=gungi_web" target="_blank" rel="noopener" aria-label="kaleido を入手">
-    <img src="data:image/webp;base64,UklGRp4FAABXRUJQVlA4IJIFAACQHgCdASqAAIAAPlEmkUWjoiGTC1TsOAUEsgBrjsP/HdVk7j+QHs+VB+g/dP8lul3mDzA/Dfzn/Ofb32i/MA/RT/Xf27rAeYD9bf2v9jPqAP57/lf//2AHoAeWL+1XwX/th+8HwC/p7/1usA4CDRZA7nY7K5CqMmj9dYBDVPGs+DWr1+niKp8wEIfcV6kPxVmQRYOX+QDjSMyrZV2kz/qOdrlDagh70jpr7jIcpknM8Gx7VZbb94B4zTE+AqbM+h/BNqgOHOgg7AmEehUCSMVHgA0EJujcWGFYQCeKD9Yl2LNxQ19bK9jrBLOOS8lxH6Nx+rp7x5wo/OG3VV0gAP7+iRgAJMmb0gVlhgo/GNPnO6QRc9bexaF4SM/SOFNxSDLD++3WmZdV9Yj5nhVHM+xG8eUq3Hxs/DGIFOzgx8lg7zggo8/GQtMY3L4re8NDo56aQL1IXhcQUGDKv31u9g21ToW8zL/zF30+dw8GKNBR5nshsImAgpcJwHhPbZSpfAfGDH6WQddIF/jBj9LIOukC51PycMyCe0q0UU2/T3wqrz+CaOD5A1+cCJZjY/Xo+zV2OAFNoRnuJz+S/xkIoTt+W+WdRqPK9UzTXB3PQd0qR0SIc+RtA1/p/0Sz07sf11mSfLN8EL9+TguQSQeadvdokNnkap6JIRDYN4OWkQ9Cpj2L1sLee7TkF3UoSclQb2AUVbSsTamqs+F/p2PlHaMdR20EwsSdjpgywNf2jOeOohMyagt6AQxuKciGQGVO1PjIpnhjIjlo+/F7T87MMiS/3HMO/31Tkt5POJhoalM3KB5oxk3x5sXmzLR6YnWg5i8fDRX35IibFitfUI8Bn/Vt4aEMCPIIuQVV1F+P9J7wXdMnvAoFQSyHcGjMMZ6FdOb5HqAW+RxbzO2NwEvoD/6cOQmTtyCWR+AaFJ7vKk5/Payn1EKEFn7fwMRTQJdgAkIlUIAWJAGzV+CrAdJp45/U9ubz9LVfcR+VmH/0WzSN586S+qVhdtZjI/N62uoAjC1r/4aD6J0nNPMWdSdVyxGj3/j+5Vo2tI5hAWrbMXOB+v8/UuK1AigQ1p6BbXc5B2JSidBe8tY1XSKYuAuL76OFPG6nuvI7pGmQeEjKrIxxprQYrSfPDiQMfjEs8XptGShjwoJW5y/UGCh5lifrVm9F2b4SBl7+E5KUiXv9kUjg60pzhxE/fpAgDlfxmS4vtb9sGqy//F2Iw6Qq4c8B+A6+9G5ZS3wWxTvNmvvhMupKCF4/+7QmzHxhhunodlJVqoaZnzKjYG6ZMXC98Vk59lo0DDtR0NDO+mXLRzQUsjHM38gjAMJw2W6J9eTOpui6tonFOYsvvPjV7UP4GUpgttE+POfU2ILn+UDrHM3DbfzgwZYHV4ag8tgG74pITKb/Ey4iEZXQlnxLN02Yx84GTjt9H5a5K8YiaJiaZWWsxhWH2h2HHgtcFR6spfO36yqXmQW1rA1rUseIjBgGmxaLpZbhv3au7zOX/yoVQBOK48bD0mVjbjx7ZGJVqngjyPKfMxhySfF9UNetYOvOi8vIp3yr7UuWFU62cBgJlsw1+EF4f1Yvrh39NwzwBWMUIW880hBFa06mUC4iS+rlUT9FgmLZRz8lytEc+BqecoiOD5ioDP8rSRcN3KIfh46E2PAcLc95urG+EYvcU1ysJaVaDqNxy0QllWIEEidBVc2xnAI3UyBmHLjMRvdHldwMHjcoK/P9XpCVuTbPilKllt5/Vp+U3FpmGfqEp2U9HtvnKVyS9l3l4U2JpwQdzE0T4mQ1TqDSJEthG72mIp/mqLdd/hk9oKiyzHNoPddlNi3KRX5hgBpbeyC6Yr982GzWh5EbI97D+EciD2yLJ0+Bix/+S5BhDQjjfbIiYp3U9wR6GwAAAAAA" alt="" width="52" height="52">
-    <span class="pt"><b>kaleido</b><span id="promo-copy" lang="en">Swipe to play. Make your own.</span></span>
-    <span class="get">GET</span>
-  </a>
   <span>HUNTER×HUNTER に登場する軍儀の非公式ファン実装です。原作・公式商品の権利者とは関係ありません。</span>
 </footer>
 <div class="menu" id="menu" hidden><div id="menu-in"></div></div>
@@ -215,6 +325,11 @@ const WASM_B64 = "AGFzbQEAAAABeRJgAn9/AGADf39/AX9gAn9/AX9gAAF8YAV/f39/fwBgAABgAX
     copy.append(Object.assign(document.createElement("i"), { textContent: part.trim() }));
   }
   copy.lang = lang;
+  // Wide screens show the banner at the top of the side column instead of under the board.
+  const side = a.cloneNode(true);
+  side.removeAttribute("id"); side.querySelector("[id]").removeAttribute("id");
+  side.classList.add("promo-side");
+  document.getElementById("side").prepend(side);
 }
 const KANJI = ["","帥","大","中","小","侍","槍","馬","忍","砦","兵","砲","弓","筒","謀"];
 const READ = ["","スイ","タイショウ","チュウジョウ","ショウショウ","サムライ","ヤリ","キバ","シノビ","トリデ","ヒョウ","オオヅツ","ユミ","ツツ","ボウショウ"];
@@ -382,11 +497,38 @@ $("undo").onclick = () => {
   sel = null; send({ type: "undo", n });
 };
 $("resign").onclick = () => { if (!busy) send({ type: "resign" }); };
-$("flipb").onclick = () => { flip = !flip; render(); };
 for (const id of ["pw", "pb", "ms"]) $(id).onchange = e => { cfg[id] = id === "ms" ? +e.target.value : e.target.value; saveCfg(); render(); maybeAI(); };
 $("new").onclick = () => { setCfgOpen(false); newGame(+$("mode").value, []); };
 function setCfgOpen(open) { document.querySelector("header").classList.toggle("open", open); $("cfgbtn").setAttribute("aria-expanded", String(open)); }
-$("cfgbtn").onclick = () => setCfgOpen($("cfgbtn").getAttribute("aria-expanded") !== "true");
+$("cfgbtn").onclick = () => { showTab("play"); setCfgOpen($("cfgbtn").getAttribute("aria-expanded") !== "true"); };
+function showTab(name) {
+  const rules = name === "rules";
+  $("tab-play").setAttribute("aria-selected", String(!rules));
+  $("tab-rules").setAttribute("aria-selected", String(rules));
+  $("game").hidden = rules; $("rules").hidden = !rules;
+  if (rules) { setCfgOpen(false); scrollTo(0, 0); }
+}
+$("tab-play").onclick = () => showTab("play");
+$("tab-rules").onclick = () => showTab("rules");
+// Movement diagrams, the same grids the rulebook tests check (tests/rulebook.rs): 1/2/3 = reachable from that tier.
+{
+  const DIAG = {"1": "..........3..3..3...2.2.2.....111....321X123....111.....2.2.2...3..3..3..........", "2": "....1.....3..1..3...2.1.2.....111...1111X1111...111.....2.1.2...3..1..3.....1....", "3": "1.......1.1..3..1...1.2.1.....111....321X123....111.....1.2.1...1..3..1.1.......1", "4": "..........3..3..3...2.2.2.....111....321X123.....1........2........3.............", "5": "..........3..3..3...2.2.2.....111.......X........1........2........3.............", "6": "....3.....3..2..3...2.1.2.....111.......X........1........2........3.............", "7": "....3........2........1........1.....321X123.....1........1........2........3....", "8": "3.......3.2.....2...1...1.....1.1.......X.......1.1.....1...1...2.....2.3.......3", "9": ".............3........2........1.....321X123....1.1.....2...2...3.....3..........", "10": ".............3........2........1........X........1........2........3.............", "14": "..........3.....3...2...2.....1.1.......X........1........2........3.............", "11": "....3........2........1.......................321X123.....1........2........3....", "12": ".3..3..3...2.2.2.....111................X........1........2........3.............", "13": "....3........2........1.................X.......1.1.....2...2...3.....3.........."};
+  const COUNT = [0,1,1,1,2,2,3,2,2,2,4,1,2,1,1];
+  const NOTE = {
+    1: "王にあたる駒。取られたら負け。",
+    2: "縦横は駒に当たるまでどこまでも。",
+    3: "斜めは駒に当たるまでどこまでも。",
+    11: "前は3マス目へ。途中の駒を飛び越えられる。",
+    12: "前は1マス越えた先へ。途中の駒を飛び越えられる。",
+    13: "前は2マス目へ。途中の駒を飛び越えられる。",
+    14: "相手の駒に乗ると寝返りができる。",
+  };
+  const order = [1,2,3,4,5,6,7,8,9,10,11,12,13,14];
+  $("pieces").innerHTML = order.map(k => {
+    const cells = [...DIAG[k]].map(ch => ch === "X" ? `<span class="x">${KANJI[k]}</span>` : ch === "." ? "<span></span>" : `<span class="t${ch}"></span>`).join("");
+    return `<div class="pc"><header><b>${KANJI[k]}</b><small>${READ[k]}</small><em>${COUNT[k]}枚</em></header><div class="dg" aria-label="${KANJI[k]}の動き">${cells}</div>${NOTE[k] ? `<p>${NOTE[k]}</p>` : ""}</div>`;
+  }).join("");
+}
 
 function newGame(mode, replay) {
   cfg.mode = mode; saveCfg();
