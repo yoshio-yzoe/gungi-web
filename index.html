@@ -72,7 +72,17 @@ main{display:grid;grid-template-columns:minmax(0,auto) minmax(260px,360px);gap:2
 .ai{font-size:14px;color:var(--mute)}
 .ai b{color:var(--ink);font-size:18px}
 .acts{display:flex;flex-wrap:wrap;gap:8px}
-.bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
+.bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;min-height:40px}
+.toprow{display:flex;gap:8px;align-items:stretch}
+.toprow .hand{flex:1}
+.toprow .acts{flex:none;align-items:center;flex-wrap:nowrap}
+/* The stack under the board on narrow screens (wide screens show it in the side column). */
+.mini{display:flex;align-items:center;gap:5px;margin-left:auto;font-size:12px;color:var(--mute)}
+.mini .tok{width:30px;height:30px;font-size:17px}
+.mini .tok .tier{font-size:10px}
+.mini[hidden]{display:none}
+@media(min-width:901px){.mini{display:none}}
+@media(max-width:900px){#stk-card{display:none}}
 .tabs{display:flex;gap:4px;padding:4px;border-radius:12px;background:#00000040}
 .tabs button{min-height:36px;padding:0 16px;border:0;border-radius:9px;background:none;color:var(--mute);font-weight:700;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--ink);color:#1d0c07}
@@ -147,10 +157,13 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 32px;font-size:13p
   .ctl .btn.main{grid-column:1/-1}
   main{padding:6px 6px 24px;gap:14px}
   /* Board, both hands and the buttons fit in one screen: the board shrinks on short screens. */
-  .play{width:min(100%,calc(100vh - 284px));width:min(100%,calc(100dvh - 284px));min-width:min(100%,240px);gap:6px}
+  .play{width:min(100%,calc(100vh - 280px));width:min(100%,calc(100dvh - 280px));min-width:min(100%,240px);gap:6px}
   .bar{gap:6px}
-  .acts{gap:6px;margin-left:auto}
-  .acts{flex-wrap:nowrap}
+  .acts{gap:6px}
+  .toprow{gap:6px}
+  .bar{flex-wrap:nowrap}
+  .bar .status{flex:1}
+  #done{flex:none;min-height:36px;padding:0 8px;font-size:13px}
   .acts .btn{min-height:36px;padding:0 8px;font-size:13px;white-space:nowrap}
   .board{border-width:5px}
   .hand{min-height:40px;padding:3px 6px;gap:4px}
@@ -183,17 +196,20 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 32px;font-size:13p
 </header>
 <main id="game">
   <section class="play">
-    <div class="hand" id="hand1"></div>
+    <div class="toprow">
+      <div class="hand" id="hand1"></div>
+      <div class="acts">
+        <button class="btn" id="undo">待った</button>
+        <button class="btn" id="resign">投了</button>
+      </div>
+    </div>
     <div class="board" id="board" aria-label="軍儀の盤"></div>
     <div class="hand" id="hand0"></div>
     <div id="res"></div>
     <div class="bar">
       <div class="status" id="status">読み込み中…</div>
-      <div class="acts">
-        <button class="btn" id="done" hidden>配置を済みにする</button>
-        <button class="btn" id="undo">待った</button>
-        <button class="btn" id="resign">投了</button>
-      </div>
+      <button class="btn" id="done" hidden>配置を済みにする</button>
+      <div class="mini" id="stk-mini" aria-live="polite"><small>駒を押すと山の中身を表示</small></div>
     </div>
     <a class="promo" id="promo" href="https://playkaleido.com/?utm_source=gungi&amp;utm_medium=referral&amp;utm_campaign=gungi_web" target="_blank" rel="noopener" aria-label="kaleido を入手">
       <img src="data:image/webp;base64,UklGRp4FAABXRUJQVlA4IJIFAACQHgCdASqAAIAAPlEmkUWjoiGTC1TsOAUEsgBrjsP/HdVk7j+QHs+VB+g/dP8lul3mDzA/Dfzn/Ofb32i/MA/RT/Xf27rAeYD9bf2v9jPqAP57/lf//2AHoAeWL+1XwX/th+8HwC/p7/1usA4CDRZA7nY7K5CqMmj9dYBDVPGs+DWr1+niKp8wEIfcV6kPxVmQRYOX+QDjSMyrZV2kz/qOdrlDagh70jpr7jIcpknM8Gx7VZbb94B4zTE+AqbM+h/BNqgOHOgg7AmEehUCSMVHgA0EJujcWGFYQCeKD9Yl2LNxQ19bK9jrBLOOS8lxH6Nx+rp7x5wo/OG3VV0gAP7+iRgAJMmb0gVlhgo/GNPnO6QRc9bexaF4SM/SOFNxSDLD++3WmZdV9Yj5nhVHM+xG8eUq3Hxs/DGIFOzgx8lg7zggo8/GQtMY3L4re8NDo56aQL1IXhcQUGDKv31u9g21ToW8zL/zF30+dw8GKNBR5nshsImAgpcJwHhPbZSpfAfGDH6WQddIF/jBj9LIOukC51PycMyCe0q0UU2/T3wqrz+CaOD5A1+cCJZjY/Xo+zV2OAFNoRnuJz+S/xkIoTt+W+WdRqPK9UzTXB3PQd0qR0SIc+RtA1/p/0Sz07sf11mSfLN8EL9+TguQSQeadvdokNnkap6JIRDYN4OWkQ9Cpj2L1sLee7TkF3UoSclQb2AUVbSsTamqs+F/p2PlHaMdR20EwsSdjpgywNf2jOeOohMyagt6AQxuKciGQGVO1PjIpnhjIjlo+/F7T87MMiS/3HMO/31Tkt5POJhoalM3KB5oxk3x5sXmzLR6YnWg5i8fDRX35IibFitfUI8Bn/Vt4aEMCPIIuQVV1F+P9J7wXdMnvAoFQSyHcGjMMZ6FdOb5HqAW+RxbzO2NwEvoD/6cOQmTtyCWR+AaFJ7vKk5/Payn1EKEFn7fwMRTQJdgAkIlUIAWJAGzV+CrAdJp45/U9ubz9LVfcR+VmH/0WzSN586S+qVhdtZjI/N62uoAjC1r/4aD6J0nNPMWdSdVyxGj3/j+5Vo2tI5hAWrbMXOB+v8/UuK1AigQ1p6BbXc5B2JSidBe8tY1XSKYuAuL76OFPG6nuvI7pGmQeEjKrIxxprQYrSfPDiQMfjEs8XptGShjwoJW5y/UGCh5lifrVm9F2b4SBl7+E5KUiXv9kUjg60pzhxE/fpAgDlfxmS4vtb9sGqy//F2Iw6Qq4c8B+A6+9G5ZS3wWxTvNmvvhMupKCF4/+7QmzHxhhunodlJVqoaZnzKjYG6ZMXC98Vk59lo0DDtR0NDO+mXLRzQUsjHM38gjAMJw2W6J9eTOpui6tonFOYsvvPjV7UP4GUpgttE+POfU2ILn+UDrHM3DbfzgwZYHV4ag8tgG74pITKb/Ey4iEZXQlnxLN02Yx84GTjt9H5a5K8YiaJiaZWWsxhWH2h2HHgtcFR6spfO36yqXmQW1rA1rUseIjBgGmxaLpZbhv3au7zOX/yoVQBOK48bD0mVjbjx7ZGJVqngjyPKfMxhySfF9UNetYOvOi8vIp3yr7UuWFU62cBgJlsw1+EF4f1Yvrh39NwzwBWMUIW880hBFa06mUC4iS+rlUT9FgmLZRz8lytEc+BqecoiOD5ioDP8rSRcN3KIfh46E2PAcLc95urG+EYvcU1ysJaVaDqNxy0QllWIEEidBVc2xnAI3UyBmHLjMRvdHldwMHjcoK/P9XpCVuTbPilKllt5/Vp+U3FpmGfqEp2U9HtvnKVyS9l3l4U2JpwQdzE0T4mQ1TqDSJEthG72mIp/mqLdd/hk9oKiyzHNoPddlNi3KRX5hgBpbeyC6Yr982GzWh5EbI97D+EciD2yLJ0+Bix/+S5BhDQjjfbIiYp3U9wR6GwAAAAAA" alt="" width="52" height="52">
@@ -202,7 +218,7 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 32px;font-size:13p
     </a>
   </section>
   <aside class="side" id="side">
-    <div class="card"><h2 id="stk-h">山の中身</h2><div class="stack" id="stack">駒をクリックすると、重なった駒を上から順に表示します。</div></div>
+    <div class="card" id="stk-card"><h2 id="stk-h">山の中身</h2><div class="stack" id="stack">駒をクリックすると、重なった駒を上から順に表示します。</div></div>
     <div class="card"><h2>AI の読み</h2><div class="ai" id="ai">まだ指していません。</div></div>
     <div class="card"><h2>棋譜</h2><ol class="log" id="log"></ol></div>
   </aside>
@@ -420,7 +436,7 @@ function render() {
   if (S.result) st = "終局";
   else {
     st = `${S.ply + 1}手目 ${CN[S.side]}の番`;
-    if (S.setup) st += `　配置: 自陣3行に置く${S.board.some(x => x.some(p => kind(p) === 1 && col(p) === S.side)) ? "" : " (まず帥)"}`;
+    if (S.setup) st += `　配置: 自陣3行へ${S.board.some(x => x.some(p => kind(p) === 1 && col(p) === S.side)) ? "" : " (まず帥)"}`;
     if (S.inCheck) st += `　<span class="chk">王手</span>`;
     if (busy && isAI(S.side)) st += `　<span class="think">AI 考え中…</span>`;
   }
@@ -428,6 +444,7 @@ function render() {
   $("res").innerHTML = S.result ? `<div class="result">${S.result.winner === null ? "引き分け" : CN[S.result.winner] + "の勝ち"} (${esc(S.result.reasonJp)})</div>` : "";
   const doneMove = S.moves.find(m => m.g === 3);
   $("done").hidden = !S.setup;
+  $("stk-mini").hidden = S.setup; // during setup the bar holds the done button instead
   $("done").disabled = !(human && doneMove) || busy;
   $("undo").disabled = busy || !hist.length;
   $("resign").disabled = busy || !!S.result || !human;
@@ -447,6 +464,9 @@ function showStack() {
   const st = S.board[s];
   $("stk-h").textContent = `山の中身 ${9 - s % 9}-${Math.floor(s / 9) + 1} (${st.length}段)`;
   $("stack").innerHTML = st.slice().reverse().map((p, i) => `<div class="row">${tok(p, 1, [])}<span>${st.length - i}段目　${CN[col(p)]}の${KANJI[kind(p)]} (${READ[kind(p)]})</span></div>`).join("");
+  // Compact: the square, then the pieces from the top down, each with its tier.
+  $("stk-mini").innerHTML = `<span>${9 - s % 9}-${Math.floor(s / 9) + 1}</span>` + st.slice().reverse().map((p, i) =>
+    `<div class="tok ${col(p) ? "b" : "w"}" title="${st.length - i}段目 ${CN[col(p)]}の${KANJI[kind(p)]}"><span>${KANJI[kind(p)]}</span>${st.length > 1 ? `<i class="tier">${st.length - i}</i>` : ""}</div>`).join("");
 }
 
 function choose(opts) {
